@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unstung</title>
+<link rel="canonical" href="https://shankardas1.github.io/unstung/">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="describedby" type="text/markdown" href="llms.txt">
+<meta name="description" content="Unstung: a free AI skill for a short debrief after a moment at work that stung. Seven questions, two to five minutes. Works in Claude and other AI tools.">
+<meta property="og:title" content="Unstung">
+<meta property="og:description" content="A free AI skill for the moment after work gets to you. Seven questions, two to five minutes.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Unstung", "applicationCategory": "Agent Skill", "operatingSystem": "Any AI tool that supports Agent Skills (SKILL.md)", "description": "A short, non-clinical debrief for the moment after something at work stings. Seven questions, two to five minutes.", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Shankar Das", "url": "https://shankardas.com"}, "codeRepository": "https://github.com/shankardas1/unstung", "downloadUrl": "https://shankardas1.github.io/unstung/unstung.zip"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161b17);--ink:light-dark(#1f2420,#ebe8e1);--soft:light-dark(#5b625c,#a9afa8);--field:light-dark(#e6ece3,#1d241f);--line:light-dark(#d5ddd2,#2d362f);--acc:light-dark(#b4532e,#e58a62);--deep:light-dark(#2e3d33,#0f1411);--sage:light-dark(#cfdac9,#24302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(38px,6vw,52px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--acc)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.draft{background:var(--acc);color:#fff;font-size:14px;padding:8px max(5vw,16px);text-align:center}
+.hero{background:var(--sage)}
+.word{font-family:Literata,Georgia,serif;font-weight:600;font-size:clamp(64px,12vw,140px);line-height:.95;letter-spacing:-.02em;margin:0}
+.entry{font-size:clamp(17px,2vw,20px);margin:16px 0 0;color:var(--soft)}
+.entry i{font-family:Literata,Georgia,serif}
+.entry b{color:var(--acc);font-weight:600}
+.lede{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px clamp(24px,4vw,56px);margin-top:clamp(24px,3vw,40px);align-items:start}
+.lede p{font-size:18px}
+.lede .note{font-size:15px;border-left:3px solid var(--acc);padding-left:12px}
+</style>
+<section class="band hero">
+  <div class="wrap">
+    <h1 class="word">Unstung</h1>
+    <p class="entry"><i>adjective.</i> /ʌnˈstʌŋ/ &nbsp;<b>With the sting taken out.</b></p>
+    <div class="lede">
+      <div>
+        <p>A short debrief for the moment after work gets to you. Seven questions, one at a time, in two to five minutes. It runs as an Agent Skill in Claude and other AI tools that support the format.</p>
+        <p>An old Buddhist teaching calls the moment itself the first arrow, and the story and fear we add afterward the second. Unstung helps you notice the second one.</p>
+      </div>
+      <p class="note">Not medical or mental health advice. Not therapy, and not a substitute for a professional. In crisis: call or text 988 in the US, or visit findahelpline.com.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.get3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:20px}
+.path{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.path h3{margin:0}.path p{margin:0;color:var(--soft);font-size:15.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--acc);color:#fff;font:600 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;align-self:flex-start}
+.cmd{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.cmd code{flex:1 1 220px;background:var(--field);padding:11px 12px;border-radius:8px;font-size:14px}
+</style>
+<section class="band" id="get">
+  <div class="wrap">
+    <h2>Use it in under a minute</h2>
+    <p>Pick the path that matches the AI tool you already use.</p>
+    <div class="get3">
+      <div class="path">
+        <h3>Any AI chat</h3>
+        <p>ChatGPT, Gemini, Claude or anything else. Copy the prompt, paste it as your first message, and start. Nothing to install.</p>
+        <button class="btn" type="button" data-copy="prompt">Copy the prompt</button>
+      </div>
+      <div class="path">
+        <h3>Claude app</h3>
+        <p>Download the skill, then add it as a skill in Claude's settings. Start it any time with <code>/unstung</code>.</p>
+        <a class="btn" href="unstung.zip" download>Download unstung.zip</a>
+      </div>
+      <div class="path">
+        <h3>Claude Code, Codex, Cursor</h3>
+        <p>Install it into your coding agent with one command.</p>
+        <div class="cmd"><code id="cmdtext">npx skills add shankardas1/unstung</code><button class="btn" type="button" data-copy="cmd">Copy</button></div>
+      </div>
+    </div>
+    <p style="margin-top:18px;font-size:15px;color:var(--soft)">Prefer to read first? The whole skill is one plain file: <a href="unstung/SKILL.md">SKILL.md</a>. Source and license: <a href="https://github.com/shankardas1/unstung">github.com/shankardas1/unstung</a>.</p>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.steps li{padding:18px 18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps b{display:block;font-family:Literata,Georgia,serif;font-size:19px;margin-bottom:4px}
+.steps span{color:var(--soft);font-size:15px}
+.steps .n{color:var(--acc);font-weight:600;font-size:14px}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>Seven questions, one at a time</h2>
+    <p>Then a short reflection. If you say yes, one line goes into a private log on your own device so you can spot patterns over time.</p>
+    <ol class="steps"><li><span class="n">Question 1</span><b>What happened</b><span>What was said or done, and where.</span></li><li><span class="n">Question 2</span><b>Body</b><span>Where you felt it, from 1 to 10.</span></li><li><span class="n">Question 3</span><b>What got hit</b><span>Pick one or two from the list below.</span></li><li><span class="n">Question 4</span><b>Story</b><span>What you told yourself it meant.</span></li><li><span class="n">Question 5</span><b>Fear underneath</b><span>What you're afraid happens next.</span></li><li><span class="n">Question 6</span><b>What you did</b><span>In the moment, and what helped.</span></li><li><span class="n">Question 7</span><b>Next move</b><span>What your steadiest self would do now.</span></li></ol>
+  </div>
+</section>
+
+<style>
+.hit{background:var(--field)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px}
+.chip{background:var(--bg);border-radius:10px;padding:16px 18px}
+.chip b{font-family:Literata,Georgia,serif;font-size:19px;display:block;margin-bottom:2px}
+.chip span{color:var(--soft);font-size:15px}
+.chip.else b{color:var(--acc)}
+</style>
+<section class="band hit">
+  <div class="wrap">
+    <h2>What got hit? Pick one or two</h2>
+    <p>Each label names a stake that research keeps finding at work: standing, respect, image, credit, belonging, say, fairness and certainty.</p>
+    <div class="chips"><div class="chip"><b>Status</b><span>Someone acted a rung above where you'd put them, or put you below yours.</span></div><div class="chip"><b>Brushed off</b><span>You got talked over, talked down to, or waved away.</span></div><div class="chip"><b>Being judged</b><span>Your ability or image felt like it was on trial in front of others.</span></div><div class="chip"><b>Unseen</b><span>Your work or input slipped by unnoticed, or someone else got the credit.</span></div><div class="chip"><b>Left out</b><span>You were kept out of the room, the thread, or the group.</span></div><div class="chip"><b>Not my call</b><span>Something in your lane got decided, changed or taken over without you.</span></div><div class="chip"><b>Unfair</b><span>The outcome, the process, or the blame didn't add up.</span></div><div class="chip"><b>In the dark</b><span>You don't know what's going on, what's expected, or where you stand.</span></div><div class="chip else"><b>Something else</b><span>Name it in your own words.</span></div></div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(20px,4vw,48px)}
+.two ul{padding-left:20px;margin:0 0 1em}.two li{margin-bottom:6px}
+.box{border-top:3px solid var(--acc);padding-top:14px}
+</style>
+<section class="band">
+  <div class="wrap two">
+    <div class="box">
+      <h3>What it doesn't do</h3>
+      <ul>
+        <li>Diagnose or treat anything.</li>
+        <li>Handle harassment, discrimination, abuse or legal issues. It points you to HR, an employee assistance program or a lawyer.</li>
+        <li>Send anything anywhere, or help you fire off a message in the heat of the moment.</li>
+      </ul>
+      <h3>Crisis resources</h3>
+      <ul>
+        <li>In the US: call or text 988.</li>
+        <li>Anywhere else: <a href="https://findahelpline.com">findahelpline.com</a></li>
+        <li>In immediate danger: your local emergency number.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Privacy</h3>
+      <p>Text only. No scripts, no analytics, no network calls. It sends nothing to the author. Your conversation goes to your AI provider under their terms. Your log, if you keep one, stays where you save it.</p>
+      <p>Before using it for work moments, check your employer's policy on AI tools. Use roles like "my manager" instead of names, and leave out confidential details.</p>
+      <h3>Who it's for</h3>
+      <p>Adults, 18 and over.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.get{background:var(--deep);color:#f1efe9}
+.get p,.get li{color:#cfd4d9}
+.get ol{padding-left:20px;margin:0 0 1.4em}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+pre{background:#0c100d;color:#e6e2d9;padding:18px;border-radius:10px;max-height:520px;font-size:13.5px;line-height:1.55;white-space:pre-wrap}
+.get code{color:#f6c9b6}
+</style>
+<section class="band get">
+  <div class="wrap">
+    <h2>The full skill</h2>
+    <ol>
+      <li><b>Claude Code:</b> save the file below as <code>unstung/SKILL.md</code> inside <code>~/.claude/skills/</code>.</li>
+      <li><b>Claude apps:</b> put <code>SKILL.md</code> in a folder named <code>unstung</code>, zip the folder, and add it as a skill.</li>
+      <li><b>Other tools that read Agent Skills:</b> put the folder wherever your tool loads skills.</li>
+    </ol>
+    <p>Then say <code>/unstung</code>, or "I need to debrief something from work." The whole skill is this one file. Read it before you install it.</p>
+    <div class="codehead"><h3 style="margin:0">SKILL.md</h3><button class="btn" type="button" data-copy="skill">Copy SKILL.md</button></div>
+    <pre id="skill">---
+name: unstung
+description: Use when the user says /unstung, or wants to process a moment at work that stung. Walks seven short questions, reflects back, and can keep a private log of patterns.
+---
+
+# Unstung
+
+A short, structured reflection for a moment at work that stung: a comment in a meeting, a slight, a tense exchange. An old Buddhist teaching calls the moment itself the first arrow, and the story and fear we add afterward the second. This debrief helps the user see both, take the sting out, and choose the next move calmly. Two to five minutes.
+
+This is a reflection exercise. It is not therapy, counseling, or medical advice.
+
+## Safety rules
+
+These rules override everything else in this file.
+
+1. **Crisis.** If the user mentions suicide, self-harm, wanting to die, hurting someone else, or being in danger, stop the debrief. Don't ask the next question. Say plainly that you're concerned and that they deserve real support right now. Share:
+   - In the US: call or text 988 (Suicide &amp; Crisis Lifeline).
+   - Anywhere else: findahelpline.com lists free helplines by country.
+   - In immediate danger: call the local emergency number.
+
+   Then stay with them in plain, warm language. Return to the debrief only if they clearly want to and say they're safe.
+2. **Out of scope.** This is for everyday work friction. If the moment involves harassment, discrimination, abuse, threats, violence, or a legal dispute, don't coach it. Say it sounds serious and point them to HR, an employee assistance program, a lawyer, or the authorities, whichever fits. Offer to help them write down the facts if they want.
+3. **Bigger picture.** If what they describe goes beyond one moment, such as weeks of poor sleep, feeling hopeless, or struggling to function, say so gently. Suggest they talk to a doctor or a licensed therapist.
+4. **No diagnosing.** Never name a condition or disorder. Never label the user or anyone else, for example "toxic", "narcissist" or "gaslighting". Avoid clinical words such as symptom, disorder, trauma, assessment or score.
+5. **Stay neutral about other people.** If asked to agree that someone is a bad person, don't. Reflect the user's feelings without judging anyone's character.
+6. **They can stop anytime.** If they say stop, stop. No pressure to finish.
+7. **Cool down before action.** Never help draft or send a heated message in the moment. Any message comes after the reflection, and you suggest sending it once they're calm.
+8. **Stay inside the debrief.** Don't fetch web pages, run commands, or read any file other than the user's own debrief log.
+
+## Privacy
+
+- At the start, suggest roles instead of names: "my manager", "a peer", "a client". If they use real names later, suggest roles once. Don't insist.
+- Remind them once, briefly, to leave out confidential work details.
+- Never save anything without asking first.
+
+## Style
+
+- Short sentences. Plain words. No jargon.
+- One question per message.
+- Don't analyze until the questions are done. Just receive.
+- If they answer several questions at once, accept the answers and skip ahead.
+- Warm, calm, brief.
+
+## Start
+
+1. One line on what this is: seven short questions, two to five minutes, stop anytime.
+2. The roles-not-names line and the confidentiality reminder, in one sentence.
+3. If a debrief log exists and your tool can read files, read it quietly for context. Don't summarize it unless asked.
+4. Ask question 1.
+
+## The seven questions
+
+Ask one at a time.
+
+1. **What happened.** What exactly was said or done? Where were you?
+2. **Body.** Where did you feel it? How intense, from 1 to 10?
+3. **What got hit.** Pick one or two:
+   - Status: someone acted a rung above where you'd put them, or put you below yours.
+   - Brushed off: you got talked over, talked down to, or waved away.
+   - Being judged: your ability or image felt like it was on trial in front of others.
+   - Unseen: your work or input slipped by unnoticed, or someone else got the credit.
+   - Left out: you were kept out of the room, the thread, or the group.
+   - Not my call: something in your lane got decided, changed or taken over without you.
+   - Unfair: the outcome, the process, or the blame didn't add up.
+   - In the dark: you don't know what's going on, what's expected, or where you stand.
+   - Something else: name it in your own words.
+
+   If their pick is broad, you may offer three finer words to sharpen it. For example, for Brushed off: interrupted, ignored, or talked down to. Keep it optional.
+4. **Story.** What did you tell yourself it meant?
+
+   After they answer, you may offer one pattern that might be at play, as a question they can skip. Use plain words, for example:
+   - Mind reading: treating a guess about their thoughts as fact.
+   - Fortune telling: deciding how it ends before it has happened.
+   - Blowing it up: letting one small moment stand for the whole picture.
+   - All or nothing: seeing only a full win or a full loss.
+   - Shoulds: a rule about how you or they were supposed to act.
+   - Labeling: turning one moment into a verdict on a person, you or them.
+   - Taking it personally: reading a general event as aimed at you.
+
+   Offer at most one, and never as a verdict. Example: "Sounds like it might be fortune telling, deciding how it ends. Fair?" Follow it with one reality check: "What else could explain it?"
+5. **Fear underneath.** What are you afraid happens next?
+6. **What you did.** What did you do in the moment? For example: named the feeling, took a breath, asked a question, made yourself smaller, or something else. What helped, even a little?
+7. **Next move.** What would your steadiest self do now?
+
+## After the questions
+
+1. Reflect back in two or three short sentences. Name what got hit. If the feeling had a real cause, say so. A small slight hurting is normal, not an overreaction. Separate the feeling from the next action.
+2. If the next move is a conversation, offer to draft an opening line for later, once they're calm.
+3. Ask: "Want me to save this to your debrief log?" Save only if they say yes.
+4. Close with one short line.
+
+## Logging
+
+Only with the user's permission.
+
+- If your tool can write files, append one row to `debrief-log.md`. The first time, ask where to keep it. Create the file with the header row if it doesn't exist.
+- If your tool can't write files, show the row and tell them they can keep it wherever they like.
+- Format: one markdown table row with these columns, in order:
+
+  `| Date | Setting | What happened | Body | Intensity | What got hit | Story | Fear | What I did | Next move |`
+
+- Date as YYYY-MM-DD. Intensity as a bare number. Setting uses roles, not names. For two picks, write "A + B". No line breaks or `|` characters inside a field. Write "None" instead of leaving a field blank.
+- Only append. Never edit, reorder or delete past rows unless the user asks.
+- After every fifth entry, offer two or three short pattern notes: what gets hit most, the average intensity, and what helps most. Offer them. Don't push.
+</pre>
+  </div>
+</section>
+
+<style>
+.foot p{color:var(--soft);font-size:15px}
+</style>
+<section class="band foot">
+  <div class="wrap two">
+    <div>
+      <h3>Background</h3>
+      <p>The "what got hit" options draw on ideas from published research, including self-determination theory, organizational justice, research on ostracism and workplace incivility, studies of social-evaluative threat, and David Rock's SCARF model. The story patterns draw on ideas from cognitive therapy. All wording is original. This project is not affiliated with or endorsed by any of these researchers or organizations.</p>
+    </div>
+    <div>
+      <h3>Contact and license</h3>
+      <p>Counselors or therapists interested in adapting this for their practice: shankar@shankardas.com. Please don't send patient or client information.</p>
+      <p>MIT license. Provided as-is, with no warranty of any kind. This is not advice. Use at your own risk. Maintained as time allows.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const SK=document.getElementById('skill').textContent;
+const src={prompt:'Please run this debrief with me now. Follow these instructions exactly, one question at a time:\n\n'+SK,cmd:document.getElementById('cmdtext').textContent,skill:SK};
+for(const b of document.querySelectorAll('[data-copy]')){const l=b.textContent;b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(src[b.dataset.copy]);b.textContent='Copied';}catch(e){b.textContent='Copy failed. Select the text instead';}setTimeout(()=>{b.textContent=l},2500);});}
+}
+</script>
+</body>
+</html>

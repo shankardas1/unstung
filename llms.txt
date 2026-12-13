@@ -1,0 +1,24 @@
+# Unstung
+
+> A free, MIT-licensed Agent Skill (SKILL.md) for a short, non-clinical debrief after a moment at work that stung. Seven questions, one at a time, two to five minutes. Not therapy or medical advice.
+
+To use it, an agent can load the skill file below and follow it, or a person can paste it into any AI chat as their first message. Crisis rule: if the user mentions self-harm, suicide or danger, the skill stops and points to 988 (US) or findahelpline.com.
+
+## Skill
+
+- [SKILL.md](https://shankardas1.github.io/unstung/unstung/SKILL.md): the complete skill, plain markdown
+- [unstung.zip](https://shankardas1.github.io/unstung/unstung.zip): the skill folder, ready to add in Claude
+
+## Install
+
+- Coding agents (Claude Code, Codex, Cursor and others): `npx skills add shankardas1/unstung`
+- Claude Code by hand: copy the `unstung` folder into `~/.claude/skills/`
+
+## Docs
+
+- [Page in markdown](https://shankardas1.github.io/unstung/index.md): what it does, the seven questions, what it doesn't do, privacy
+- [Source and license](https://github.com/shankardas1/unstung)
+
+## Optional
+
+- [Author](https://shankardas.com): Shankar Das
